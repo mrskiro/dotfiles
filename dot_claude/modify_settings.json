@@ -22,9 +22,6 @@
 #   - fallbackModel: an overloaded primary should fail loudly rather than silently
 #     continue on another model. switchModelsOnFlag: false is the same call.
 #
-# advisorModel is managed here even though /advisor rewrites it at runtime: this file
-# is the source of truth, so a pick made in /advisor is reverted on the next apply.
-#
 # CLAUDE_CODE_THRIFTY_SONIC=false turns off the undocumented "thrifty_sonic" flag
 # (GrowthBook tengu_thrifty_sonic). In auto / bypassPermissions mode it injects an
 # instruction to prefer Bash (cat, sed, heredoc) over Read/Edit/Write and trims the
@@ -42,7 +39,6 @@ MANAGED=$(
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "model": "opus",
-  "advisorModel": "fable",
   "language": "Japanese",
   "env": {
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
@@ -155,7 +151,8 @@ JSON
 # (matcher, commands) so the merge stays idempotent.
 #
 # keybindingFlavor is deleted from the live file: deprecated in 2.1.261, the
-# prompt's word keys always follow Bash now.
+# prompt's word keys always follow Bash now. advisorModel is deleted because the
+# advisor is deprecated and turns off on 2027-01-05.
 #
 # The rtk PreToolUse entries are deleted too. rtk rewrote Bash commands after auto
 # mode had reviewed them, which voids the review and forces every rewritten call to
@@ -163,7 +160,7 @@ JSON
 # Without this, the merge below would keep a live entry as an unmanaged one.
 printf '%s' "$CURRENT" | jq --argjson managed "$MANAGED" '
   def key: [.matcher, [.hooks[]?.command]];
-  del(.keybindingFlavor)
+  del(.keybindingFlavor, .advisorModel)
   | (if .hooks.PreToolUse then .hooks.PreToolUse |= map(select(
       key != ["Bash", ["rtk hook claude"]] and key != ["Bash", ["~/.claude/hooks/rtk-rewrite.sh"]]
     )) else . end)
