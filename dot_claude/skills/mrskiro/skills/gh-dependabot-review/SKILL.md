@@ -58,7 +58,7 @@ Give a clear recommendation:
 
 Use AskUserQuestion to ask the user what to do. Append "(Recommended)" to the recommended option label.
 
-- **Merge**: `gh pr merge <number> --squash` (use squash merge; if it fails with merge commit error, try squash)
+- **Merge**: `gh pr merge <number> --squash`
 - **Skip**: Move to the next PR without action
 - **Close**: `gh pr close <number>`
 

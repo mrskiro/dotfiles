@@ -63,7 +63,7 @@ Iterate until approved.
 
 ### 5. Proceed
 
-Once the plan is approved, invoke `/ship` with the plan. `/ship` handles implementation, review, and merge autonomously.
+Once the plan is approved, invoke `mrskiro:ship` with the plan. It handles implementation, review, and merge autonomously.
 
 ## Principles
 
@@ -72,10 +72,9 @@ Once the plan is approved, invoke `/ship` with the plan. `/ship` handles impleme
 - **HITL/AFK is explicit**. Every task is classified. AFK tasks can be dispatched to background agents.
 - **Decisions before implementation**. Resolve design questions upfront so implementation doesn't stall.
 - **Lightweight by default**. No PRD, no user stories unless the user asks. Just goal → decisions → tasks.
-- **[HUMAN]** markers indicate where human judgment is currently required. As models improve, these points can be automated.
 
 ## Integration
 
-- After plan approval: implement tasks, then `/ship` to deliver
-- Design decisions worth preserving: `/codify` to docs/ or rules/
-- Cross-model review of implementation: `/review`
+- After plan approval: implement tasks, then `mrskiro:ship` to deliver
+- Design decisions worth preserving: `mrskiro:codify` to docs/ or rules/
+- Cross-model review of implementation: `mrskiro:review`

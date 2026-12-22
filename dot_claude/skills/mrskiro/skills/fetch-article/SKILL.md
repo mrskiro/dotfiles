@@ -23,12 +23,12 @@ npx -y defuddle-cli parse <URL> --md
 
 Works for articles, blog posts, and YouTube (returns transcript). Output is plain Markdown.
 
-`defuddle` is not installed globally on this machine — `npx -y` downloads `defuddle-cli` on demand. If `defuddle` is available on `PATH`, calling it directly is fine.
+If `defuddle` is on `PATH`, call it directly (`defuddle parse <URL> --md`). Otherwise `npx -y` downloads `defuddle-cli` on demand.
 
 For pages longer than a few thousand lines, write to a temp file and Read it in chunks instead of dumping into context:
 
 ```bash
-npx -y defuddle-cli parse <URL> --md > /tmp/fetch-$$.md && wc -l /tmp/fetch-$$.md
+npx -y defuddle-cli parse <URL> --md > "$TMPDIR/fetch-$$.md" && wc -l "$TMPDIR/fetch-$$.md"
 ```
 
 ## Fallbacks

@@ -1,10 +1,10 @@
 ---
 name: codify
 description: >
-  "codify" "なるほど" "わかった" "it works" "solved" "fixed" — Codify session
-  learnings into docs/, rules/, or CLAUDE.md so future sessions can discover
-  them. Use when a bug is fixed, a problem is solved, a design decision is
-  made, a non-obvious gotcha is discovered, or a workflow is established.
+  "codify" "学びを残して" "ドキュメントに残して" — Codify session learnings into
+  docs/, rules/, or CLAUDE.md so future sessions can discover them. Use when the
+  user asks to record what was learned, or when a root cause, gotcha, or design
+  decision worth keeping is not written down anywhere yet.
 ---
 
 # Codify

@@ -17,7 +17,7 @@ Pencil MCP tools have subtle behaviors — silent failures, property name mismat
 
 Follow this order when starting design work. Each step builds context for the next, and skipping ahead (e.g., creating nodes before checking variables) leads to inconsistencies that are tedious to fix later.
 
-1. `get_editor_state` — understand current file and selection
+1. `get_editor_state` (`include_schema: true` if the .pen schema is not in context yet) — understand current file and selection
 2. `get_variables` — load existing design tokens
 3. `batch_get` — inspect existing structure, look for reusable components
 4. `batch_design` — create/update nodes
@@ -39,8 +39,8 @@ Colors and shared values should come from variables, not hardcoded values. Hardc
 
 - Run `get_variables` at the start to see what tokens exist
 - Reference tokens with `$variable-name` syntax in node properties (e.g., `fill: "$foreground"`)
-- Define new tokens with `set_variables` BEFORE creating nodes that use them — nodes created with hardcoded values won't retroactively pick up variables
-- `replace_all_matching_properties` escapes `$` to `\$`, which breaks variable references. Use `batch_design` `U()` to set variable references instead
+- Define new tokens BEFORE creating nodes that use them — nodes created with hardcoded values won't retroactively pick up variables
+- Set variable references with `batch_design` `U()`
 - `$varName` syntax only works for color properties. `fontSize` does not support variable references — use literal values there
 
 ## Frames
@@ -48,7 +48,7 @@ Colors and shared values should come from variables, not hardcoded values. Hardc
 Frames are the top-level containers on the canvas. They anchor the design's structure.
 
 - Do not delete existing frames — other frames or exports may reference them, and deletion can silently break those links
-- Do not overlap frames — overlapping causes confusing behavior in screenshots and layout calculations. Use `find_empty_space_on_canvas` (requires `filePath` parameter) to find clear canvas area
+- Do not overlap frames — overlapping causes confusing behavior in screenshots and layout calculations. Use `snapshot_layout` with `maxDepth: 0` to find clear canvas area
 - Respect the size conventions already established in the file
 - For design iterations, create a new frame beside the existing one rather than modifying in place. This preserves the before/after for comparison
 - Set `placeholder: true` when starting work on a frame, and `placeholder: false` when done
