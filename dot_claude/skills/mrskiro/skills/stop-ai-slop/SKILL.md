@@ -45,7 +45,7 @@ A draft exists and is being shaped. Apply the priority order below. Do not jump 
 
 ### Mode C: Pre-publication (final pass)
 
-The draft is close to done. Run the mechanical checks (deterministic search/replace) and read aloud for rhythm. Score on the 5 axes. If total < 35/50, return to Mode B.
+The draft is close to done. Run the mechanical checks (deterministic search/replace) and read aloud for rhythm. Judge the draft on the five axes below. If any axis is weak, return to Mode B.
 
 ## Priority order
 
@@ -116,9 +116,9 @@ Before final delivery, read the piece aloud, or sentence-by-sentence slowly if r
 
 Lists miss what the mouth catches.
 
-## Scoring
+## Five axes
 
-Score 1–10 on each axis. Total < 35/50 → return to Mode B, do not just polish.
+Judge each axis as strong, acceptable, or weak, and point to the passage that shows it. Any weak axis → return to Mode B, do not just polish.
 
 | Axis | Question |
 |---|---|
@@ -139,7 +139,7 @@ The mix shifts by genre. Apply the relevant emphasis from `references/phrases.md
 
 ## Output format
 
-When the user asks for a **review only** (no rewrite): produce a list of findings grouped by priority (Stance → False agency → Structural → Vocabulary → Symbols). For each finding: quote the offending span, name the pattern, suggest a fix. End with a 5-axis score.
+When the user asks for a **review only** (no rewrite): produce a list of findings grouped by priority (Stance → False agency → Structural → Vocabulary → Symbols). For each finding: quote the offending span, name the pattern, suggest a fix. End with the 5-axis judgment.
 
 When the user asks for a **rewrite**: produce the edited text. After the text, summarize the 3 most significant changes in one sentence each. Do not over-edit — preserve the author's wording wherever no AI pattern is present.
 

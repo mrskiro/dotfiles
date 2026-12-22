@@ -56,7 +56,17 @@ For each AUTO-FIX comment:
 2. Apply the fix
 3. Verify locally (lint/typecheck at minimum)
 
-### 4. Reply to comments
+### 4. Commit and push
+
+```bash
+git add <fixed-files>
+git commit -m "fix: address PR review comments"
+git push
+```
+
+### 5. Reply to comments
+
+Reply only after the push, so the SHA in the reply is the commit that holds the fix.
 
 For fixed comments:
 ```bash
@@ -65,14 +75,6 @@ gh api -X POST "repos/:owner/:repo/pulls/$PR_NUM/comments/{comment_id}/replies" 
 ```
 
 For NEEDS-HUMAN comments: do not reply. Report them in the summary.
-
-### 5. Commit and push
-
-```bash
-git add <fixed-files>
-git commit -m "fix: address PR review comments"
-git push
-```
 
 ### 6. Report
 

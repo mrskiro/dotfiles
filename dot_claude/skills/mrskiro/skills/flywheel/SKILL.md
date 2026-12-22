@@ -62,7 +62,7 @@ Use Read / Glob to check:
 1. Current project's `CLAUDE.md` (if exists)
 2. `~/.claude/CLAUDE.md` (global)
 3. `.claude/skills/*/SKILL.md` — project skill names (Glob directory names only)
-4. `~/.claude/skills/*/SKILL.md` — global skill names
+4. `~/.claude/skills/*/SKILL.md` and `~/.claude/skills/*/skills/*/SKILL.md` — global skill names
 5. `~/.claude/settings.json` hooks section
 
 ## Step 3: Detect 4 signals
@@ -85,8 +85,8 @@ Cross-reference Step 1 data with Step 2 harness state.
 - Frequent tool call combinations not covered by existing skills → new skill candidates
 - High-frequency Bash command patterns → should become skills or aliases
 - **Workflow deviations**: sessions where expected procedures were not followed (use deviation queries from `references/queries.md`)
-  - Example: skill file created without invoking /skill-creator
-  - Example: CLAUDE.md edited without running /agentic-audit first
+  - Example: skill file created without invoking `mrskiro:skill-creator`
+  - Example: CLAUDE.md edited without running `mrskiro:agentic-audit` first
 
 ### Failure Signal (guardrail additions)
 

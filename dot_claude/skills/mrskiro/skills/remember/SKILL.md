@@ -22,7 +22,7 @@ assistant / summary text, and returns hits ranked by role-weighted score.
 ## How to invoke
 
 ```bash
-node ~/.claude/skills/remember/search.mjs <keyword>... [flags]
+node ${CLAUDE_SKILL_DIR}/search.mjs <keyword>... [flags]
 ```
 
 Space-separated keywords are AND-matched (case-insensitive). Stdout is JSON
@@ -138,5 +138,5 @@ unrelated hits, and concluding the data isn't there. Always vary the query
 - No DB, no cache. Streams JSONL on every run, concurrency 10
 - Not packaged as MCP. Reasoning: this skill is personal, not distributed, so
   cman's rationales (avoid per-command permission prompts; restrict arbitrary
-  Python execution) don't apply. Adding `Bash(node:.claude/skills/remember/*)`
+  Python execution) don't apply. Adding `Bash(node:.claude/skills/mrskiro/skills/remember/*)`
   to the allowlist is sufficient.

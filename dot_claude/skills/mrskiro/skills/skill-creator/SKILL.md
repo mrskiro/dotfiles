@@ -184,14 +184,6 @@ For skills with side effects (deploy, migrate, "fix-issue", evolve-feature), inc
 - **Runtime smoke check** as the final step ("Step 8"): `codd verify` green is necessary but not sufficient. Build green ≠ DB running, test green ≠ dev server running, E2E green ≠ user can actually touch the change. The terminal verification gate is the difference between a workflow and a "Silent Compliance" failure (家臣 false reports)
 - **Anti-rationalization table** (Osmani): for each common skip-the-workflow excuse the agent might generate, pre-write a rebuttal. Examples: *"This task is too simple to need a spec"* → "Acceptance criteria still apply. Five lines is fine. Zero lines is not." *"I'll write tests later"* → "Later is the load-bearing word. There is no later. Write the failing test first." Pre-written rebuttals to lies the agent hasn't yet told
 
-### Five non-negotiables to land in any non-trivial skill body (Osmani)
-
-1. **Surface assumptions before building.** Wrong assumptions held silently are the most common failure mode
-2. **Stop and ask when requirements conflict.** Don't guess
-3. **Push back when warranted.** The agent is not a yes-machine
-4. **Prefer the boring, obvious solution.** Cleverness is expensive
-5. **Touch only what you're asked to touch.** Scope discipline is the single biggest determinant of whether a PR is mergeable
-
 Keep `SKILL.md` under ~500 lines **and ~5,000 tokens** — the spec's recommended
 ceiling for the always-loaded body. The limit isn't only cost: an over-comprehensive
 skill makes the agent work to find what applies, and instructions that don't fit the

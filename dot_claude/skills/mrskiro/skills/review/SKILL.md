@@ -40,19 +40,6 @@ the one signal Claude cannot produce. This skill only reconciles the two.
 - **Reconciliation is the whole job here.** Two lists, deduped, with cross-vendor
   hits promoted. Nothing else.
 
-Superseded by this design: dynamically generated personas, N Sonnet reviewers,
-and confidence scored by reviewer agreement ratio. The engine covers the first
-two, and agreement among same-family reviewers measures shared priors as much as
-truth.
-
-### On evidence
-
-This skill cites no benchmark numbers on purpose. As of 2026-09 the published
-work is a model generation or more behind what runs here, measured on
-single-file tasks rather than repo diffs, or vendor-run with an explicit
-"not a leaderboard" caveat. Those numbers rot faster than this file gets edited,
-so only the mechanisms above are written down.
-
 ## Step 1 — Target
 
 ```bash

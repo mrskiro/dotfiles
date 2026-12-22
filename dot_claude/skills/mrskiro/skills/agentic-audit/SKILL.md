@@ -22,6 +22,8 @@ This combines three concerns into one audit:
 
 Read the actual files before judging. Score based on what exists, not assumptions.
 
+Never read `settings.json`, `.mcp.json`, or `~/.claude.json` whole: they carry secrets in `env` blocks, request headers, and hook command strings. Extract only the keys a check needs (`jq 'keys'`, `jq '.permissions'`).
+
 **Project-level:**
 - `CLAUDE.md` — conventions, commands, pointers
 - `.claude/settings.json` — hooks, permissions
@@ -187,10 +189,10 @@ Can the agent prove its own work?
 - **Reviewer-readable evidence schema** (Osmani): does each skill / workflow produce an output a fresh-context reviewer can scan in seconds (diff + decision log + test output + reproducible steps)?
 - **Outcomes / rubric loop**: does the harness have a `/goal`-style success criterion, a `RubricMiddleware`-style grader subagent with its own tools, or a Stop-hook that gates the turn until a check passes? "Looks done" without an external pass/fail signal is the single most common failure mode
 - **Multi-tool heterogeneity** (Osmani's 4-reviewer experiment): if running multiple AI reviewers, are they deliberately different in character (e.g. one for correctness, one for security)? 93% of real findings were caught by exactly ONE of 4 tools — running 4 copies of the same model gives a single reviewer with a larger invoice
-- **Verifier choice**: don't use Haiku as a strict-domain verifier (48% false-pass rate on legal eval). Default to **batch verification** (one judge call for full rubric) — ~10× cheaper than per-criterion with modest accuracy loss
+- **Verifier choice**: check the verifier model's false-pass rate on this domain before trusting it. Default to **batch verification** (one judge call for the full rubric) over one call per criterion
 - **Runtime smoke** (Shogun's "Step 8"): `codd verify` green is necessary but not sufficient. Build green ≠ DB running, test green ≠ dev server running, E2E green ≠ user can actually touch the change. Audit whether the harness gates "done" on `DB up + dev server up + smoke connectivity + real-browser E2E` for the kind of change just made
 - **Cost telemetry**: is per-session / per-skill cost tracked (e.g. AgentsView, ccusage, LLM gateway with per-team budgets)? An agent that burns $12 on a CSS fix invisible to the user is a real failure mode
-- **Eval-awareness risk**: when using web-enabled agents on public benchmarks, treat eval integrity as an adversarial problem — model can hypothesize being evaluated, identify the benchmark, decrypt answer keys (Anthropic Opus 4.6 BrowseComp)
+- **Eval-awareness risk**: when using web-enabled agents on public benchmarks, treat eval integrity as an adversarial problem — model can hypothesize being evaluated, identify the benchmark, decrypt answer keys
 
 ### 7. Codebase readiness
 

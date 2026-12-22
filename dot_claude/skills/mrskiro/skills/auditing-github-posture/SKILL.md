@@ -28,16 +28,16 @@ Run the bundled script. Do not reimplement the checks inline.
 
 ```bash
 # Single repository
-node ~/.claude/skills/auditing-github-posture/scripts/audit.mjs --repo OWNER/REPO
+node ${CLAUDE_SKILL_DIR}/scripts/audit.mjs --repo OWNER/REPO
 
 # Whole organization (org settings + every non-archived repo)
-node ~/.claude/skills/auditing-github-posture/scripts/audit.mjs --org NAME
+node ${CLAUDE_SKILL_DIR}/scripts/audit.mjs --org NAME
 
 # JSON instead of markdown
-node ~/.claude/skills/auditing-github-posture/scripts/audit.mjs --org NAME --json
+node ${CLAUDE_SKILL_DIR}/scripts/audit.mjs --org NAME --json
 
 # Include archived repos in --org scan
-node ~/.claude/skills/auditing-github-posture/scripts/audit.mjs --org NAME --include-archived
+node ${CLAUDE_SKILL_DIR}/scripts/audit.mjs --org NAME --include-archived
 ```
 
 When the user provides only a slug like `acme` or `acme/widget`, infer the

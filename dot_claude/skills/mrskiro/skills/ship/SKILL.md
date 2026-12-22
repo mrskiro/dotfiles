@@ -1,11 +1,14 @@
 ---
 name: ship
 description: >
-  "shipして" "PRにして" "push" "できた" "実装終わった" "実装して" "作って"
-  "ship it" "create a PR" "build this" "implement" —
+  "shipして" "マージまでやって" "ship it" —
   Autonomous pipeline from implementation to merged PR. Handles: implement
   (with subagent worktree dispatch for multi-task plans) → review → verify →
   commit → push → PR → CI fix → review-comment fix → squash merge. Goal is MERGED.
+  Use only when the user wants the work merged without another check: it
+  squash-merges without asking. Do NOT use for plain implementation, pushing, or
+  opening a PR, or in a repository that has its own skill for shipping or opening
+  PRs (use that one instead).
 ---
 
 # Ship
@@ -27,7 +30,7 @@ Determine what mode to run in:
 **A. Changes already exist** (uncommitted changes or commits ahead of main):
 → Skip to Step 2 (Review). Implementation is done.
 
-**B. A plan exists** (passed as argument, or `/plan` output in context):
+**B. A plan exists** (passed as argument, or `mrskiro:plan` output in context):
 → Go to Step 1 (Implement from plan).
 
 **C. A task description is given** (user describes what to build):
@@ -41,7 +44,7 @@ Read the plan. For each task, respecting dependency order:
 Implement directly in the current session on a feature branch.
 
 **Multiple independent tasks (AFK classified):**
-ALWAYS dispatch each task as a separate subagent with `isolation: "worktree"`. Do not implement them sequentially in the main session — the reason is the worktree isolation, not the parallelism: independent tasks editing one tree conflict. One agent per task, no more. Do not add extra agents to verify each other's work.
+Dispatch a task to its own subagent with `isolation: "worktree"` when it is sizeable and independent: independent tasks editing one tree conflict, and each subagent has to re-read the context it needs. Implement small tasks directly in this session, one after another. One agent per task, no more. Do not add extra agents to verify each other's work.
 
 Each worker:
 1. Creates a feature branch
@@ -51,7 +54,7 @@ Each worker:
 5. Runs local verification (test/lint/typecheck)
 6. Commits and creates a PR
 
-A worker whose turn ends in text has reported, not finished: Opus 5.5 can end a turn on a progress update. Confirm the branch, diff, and PR exist before treating the task as done.
+A worker whose turn ends in text has reported, not finished: a turn can end on a progress update. Confirm the branch, diff, and PR exist before treating the task as done.
 
 **HITL tasks:**
 Implement in the main session. Ask the user for judgment where needed.
@@ -60,7 +63,7 @@ After all tasks are implemented and PRs created, proceed to Step 2 for each PR.
 
 ### 2. Review
 
-Run `/review` for cross-model quality verification.
+Run `mrskiro:review` for cross-model quality verification.
 
 - P0/P1 findings: fix, re-verify locally, then proceed.
 - P2 findings: defer — log as TODO, do not block the PR.
@@ -159,7 +162,7 @@ Blocker: <what stopped autonomous completion>
 Action needed: <what the user should do>
 ```
 
-After completion, suggest `/codify` if design decisions or learnings emerged during implementation.
+After completion, suggest `mrskiro:codify` if design decisions or learnings emerged during implementation.
 
 ## Anti-rationalization table
 
@@ -169,7 +172,7 @@ LLMs are excellent at rationalization. Before declaring a ship done, recognize a
 |---|---|
 | "Tests pass, ship it" | Passing tests are *evidence*, not *proof*. Did you check runtime? Did you verify user-visible behavior? Did a human read the diff? |
 | "I'll do the runtime smoke after merge" | "After" is the load-bearing word. There is no after. If the change can break user-visible behavior, smoke before merge |
-| "This change is too small for a review" | Run /review anyway — it costs cents and catches the off-by-one you didn't see |
+| "This change is too small for a review" | Run `mrskiro:review` anyway — it costs cents and catches the off-by-one you didn't see |
 | "Re-running CI will fix the flake" | A flake unexamined is a bug shipped. Note the flake explicitly even when retrying |
 | "I'll write the test later — the impl is obvious" | If it were obvious, you wouldn't have changed it. Write the failing test first |
 | "The CI failure isn't related to my change" | Prove it. Reproduce, isolate, comment. Don't merge until the proof exists |

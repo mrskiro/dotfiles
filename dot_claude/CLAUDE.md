@@ -4,7 +4,7 @@
 
 ## Information Accuracy
 
-- Do not answer based on training knowledge alone. Always verify with up-to-date sources before responding
+- For anything that may have changed since training (library and tool behavior, versions, releases, ecosystem news), check a current source before answering:
   - Web search for trends, news, ecosystem updates
   - context7 for library/framework docs
   - GitHub Issues/Discussions for errors and bugs
@@ -38,7 +38,7 @@
 
 ### Tool choice
 
-- Prefer CLI over MCP for equivalent capability. MCP tool schemas are deferred behind ToolSearch now, so the cost is names-only rather than full schemas — but every server's tool names still sit in context each turn, and models are far better trained on CLI than on any given MCP surface. When an MCP is suggested, look for a CLI alternative first (gh, sqlite3, agent-browser, etc.)
+- Prefer CLI over MCP for equivalent capability: every MCP server's tool names sit in context each turn, and models are far better trained on CLI than on any given MCP surface. When an MCP is suggested, look for a CLI alternative first (gh, sqlite3, agent-browser, etc.)
 
 Background context for these principles: `~/.claude/docs/agentic-engineering.md` (framework, vocabulary, source attribution)
 
